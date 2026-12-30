@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subway Shelf-Life &amp; MRD Guide</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-text">
+        <h1>SUBWAY <span>Shelf-Life &amp; MRD Guide</span></h1>
+        <p>Easy lookup for storage shelf life (Hours / Days)</p>
+      </div>
+      <button type="button" id="openMrdBtn" class="mrd-trigger-btn">
+        Dummy MRD Sticker Example
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls card">
+      <div class="control-group">
+        <label for="searchInput">Item Name</label>
+        <input type="text" id="searchInput" placeholder="Search item (e.g. Chicken Tikka, Bread, Cucumber)..." />
+      </div>
+
+      <div class="control-row">
+        <div class="control-group">
+          <label for="categoryFilter">Category</label>
+          <select id="categoryFilter">
+            <option value="All">All Categories</option>
+            <option value="Bakery / Carriers">Bakery / Carriers</option>
+            <option value="Sauces">Sauces</option>
+            <option value="Cheese">Cheese</option>
+            <option value="Proteins / Fillings">Proteins / Fillings</option>
+            <option value="Vegetables">Vegetables</option>
+            <option value="Seasonings & Misc">Seasonings &amp; Misc</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="stageFilter">Storage Place</label>
+          <select id="stageFilter">
+            <option value="all">All Storage Places</option>
+            <option value="primary">Primary (Sealed)</option>
+            <option value="thaw">Thaw / Prep</option>
+            <option value="secondary">Secondary (Open / Baked)</option>
+            <option value="tertiary">Tertiary (Front Counter / Line)</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="unitFilter">Time Format</label>
+          <select id="unitFilter">
+            <option value="both">Hours &amp; Days</option>
+            <option value="hours">Hours Only</option>
+            <option value="days">Days Only</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="table-wrap card">
+      <table class="shelf-table">
+        <thead>
+          <tr>
+            <th>Item Name</th>
+            <th>Category</th>
+            <th data-col="primary">Primary (Sealed)</th>
+            <th data-col="thaw">Thaw / Prep</th>
+            <th data-col="secondary">Secondary (Open / Baked)</th>
+            <th data-col="tertiary">Tertiary (Front Counter / Line)</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Developed by <strong>Krishan Chakraborty</strong> <span class="smiley" aria-label="smile">😊</span></p>
+  </footer>
+
+  <!-- Simple Popup: Dummy MRD Sticker Example Only -->
+  <div id="mrdModal" class="modal-overlay" aria-hidden="true">
+    <div class="modal-box card" role="dialog" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h2 id="modalTitle">Dummy MRD</h2>
+        <button type="button" id="closeMrdBtn" class="close-btn" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="white-paper-slip" aria-label="Dummy MRD sticker example">
+        <div class="slip-line">ITEM NAME</div>
+        <div class="slip-line">Current Date</div>
+        <div class="slip-line">Expiry Date</div>
+        <div class="slip-line">Time</div>
+        <div class="slip-line">Sign</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
